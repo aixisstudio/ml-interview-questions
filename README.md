@@ -1,85 +1,113 @@
-# Ml Interview Questions
+# Machine Learning Interview Questions
 
-**English** | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh-CN.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
+**English** | [Francais](README.fr.md) | [Espanol](README.es.md) | [Chinese](README.zh-CN.md) | [Japanese](README.ja.md) | [Russian](README.ru.md)
 
-ML & AI interview questions with model answers
+A practical interview preparation repository with 45 real machine learning questions and substantive model answers. The questions are organized by topic and difficulty, with emphasis on the reasoning a strong hiring manager listens for: tradeoffs, evaluation discipline, production awareness, and the ability to say what you do not know.
 
-## 🎯 ML & AI interview Q&A
+## How to use this repository
+
+1. Answer the question aloud before reading the model answer.
+2. State assumptions first. Strong candidates clarify the setting instead of memorizing one canonical answer.
+3. Read the model answer, then rewrite it in your own words.
+4. Use the follow-up prompt as a second round. Real interviews reward depth under pressure.
+5. For coding questions, write runnable code. Do not stop at pseudocode.
+
+## Difficulty labels
+
+- **Foundational:** expected for junior ML, data science, and ML-adjacent engineering roles.
+- **Intermediate:** expected for independent contributors who own models or pipelines.
+- **Advanced:** expected for senior, staff, applied scientist, or ML system design rounds.
+
+## Topic map
+
+| Topic file | Questions | Focus |
+|---|---:|---|
+| [Fundamentals](questions/fundamentals.md) | 10 | Generalization, model families, leakage, imbalance, ensembles |
+| [Statistics and evaluation](questions/statistics-and-evaluation.md) | 8 | Metrics, calibration, experimentation, uncertainty |
+| [Deep learning](questions/deep-learning.md) | 10 | Optimization, architectures, transfer learning, transformers |
+| [ML systems design](questions/ml-systems-design.md) | 8 | Fraud, ranking, monitoring, feedback loops, human review |
+| [ML coding](questions/ml-coding.md) | 9 | Implementations, edge cases, complexity, testable pipelines |
+
+## Complete question index
 
 ### Fundamentals
 
-**Bias/variance tradeoff?**
-Underfit = high bias (too simple). Overfit = high variance (memorizes noise). The skill is finding the middle — regularization, more data, or simpler/complexer models.
+1. What is the bias-variance tradeoff?
+2. What is overfitting, and how do you detect it?
+3. How do L1 and L2 regularization differ?
+4. What is the difference between generative and discriminative models?
+5. What is the difference between parametric and nonparametric models?
+6. Why do ensembles work?
+7. How do you approach feature selection?
+8. What is the curse of dimensionality?
+9. How do you handle class imbalance?
+10. What is data leakage?
 
-**Precision vs recall?**
-Precision: of what I flagged, how much was right. Recall: of what was right, how much I found. Fraud detection favors recall; spam filters favor precision.
+### Statistics and evaluation
 
-**Explain overfitting and 4 ways to fight it.**
-More data · regularization (L1/L2, dropout) · early stopping · simpler model. Plus: proper train/test split hygiene.
-
-**What's a confusion matrix?**
-TP/FP/TN/FN grid — the source of precision, recall, F1.
+11. When would you choose precision, recall, or F1?
+12. When is ROC AUC misleading?
+13. What is model calibration?
+14. What is a p-value, really?
+15. What is a confidence interval?
+16. What can invalidate an A/B test?
+17. Why do multiple comparisons matter?
+18. What is the difference between statistical and practical significance?
 
 ### Deep learning
 
-**Why transformers beat RNNs?**
-Attention = parallelizable + long-range dependencies without vanishing gradient over distance. RNNs processed sequentially; transformers attend globally.
+19. Explain backpropagation without hand-waving.
+20. Why do gradients vanish or explode?
+21. Why does weight initialization matter?
+22. Compare batch normalization and layer normalization.
+23. Why does dropout help?
+24. What inductive bias does a convolutional network have?
+25. How does attention work in a transformer?
+26. When does transfer learning fail?
+27. What are embeddings?
+28. Compare Adam and SGD with momentum.
 
-**What is LoRA?**
-Low-rank adaptation — fine-tunes small injected matrices instead of the whole model: cheap, fast, composable adapters.
+### ML systems design
 
-**RLHF?**
-Reward model trained on human preferences → RL (or DPO) aligns the LLM to them.
+29. Design a recommendation system for a small product.
+30. Design a fraud detection system.
+31. Design a ranking system for search.
+32. What is training-serving skew?
+33. How do you monitor drift in production?
+34. What is a feedback loop, and why is it dangerous?
+35. How do you manage latency, quality, and cost tradeoffs?
+36. When should a human stay in the loop?
 
-### LLM-specific
+### ML coding
 
-**Temperature / top-p / top-k?**
-Sampling controls: temperature flattens/sharpens the distribution; top-p (nucleus) keeps the smallest probable set; top-k keeps k options. Lower = more deterministic.
+37. Implement k-means clustering.
+38. Implement logistic regression with gradient descent.
+39. Implement cosine similarity carefully.
+40. Write code to profile and impute missing values.
+41. Write a pandas or SQL-style aggregation.
+42. Implement weighted sampling without replacement.
+43. Analyze training time complexity.
+44. Debug a tensor shape mismatch.
+45. Write tests for an ML pipeline.
 
-**RAG vs fine-tuning?**
-RAG = give the model the answer's context at query time (updatable, cheap). FT = bake knowledge in (stable, expensive, risks forgetting). Often combined.
+## What a strong answer sounds like
 
-**Hallucination — why and how to reduce?**
-Models predict plausible tokens, not truth. Reduce via RAG, constrained output, citations, low temperature, and "say 'I don't know' when unsure" prompts.
+A strong answer usually has five parts:
 
-### Practical
+1. **Definition:** a precise explanation in plain language.
+2. **Assumptions:** the regime where the answer applies.
+3. **Tradeoff:** what improves and what gets worse.
+4. **Measurement:** how you would know the answer is right in practice.
+5. **Boundary:** a limitation, edge case, or reason the simple answer fails.
 
-**Your model is 99% accurate on imbalanced fraud data. Problem?**
-Accuracy is meaningless at 1% positives — check precision/recall/AUPRC, not accuracy.
+Example: instead of saying "use recall for fraud," say "I would optimize recall subject to an investigation capacity constraint, then choose a threshold using cost-weighted precision and recall rather than treating 0.5 as sacred."
 
-**Data leakage?**
-Information from the future/test set leaking into training — sneaky via preprocessing (scaling before split) or duplicated records.
+## How interviewers should use these questions
 
-## 🧪 Applied ML scenario questions
-
-**"Model accuracy dropped 10% overnight in prod. Debug."**
-→ Check data drift first (input distribution), then label pipeline changes, then a recent deploy. Add monitoring on feature distributions.
-
-**"How do you handle 1% positive rate?"**
-→ Don't use accuracy. PR-AUC, class weights, resampling, threshold tuning, cost-sensitive losses. Anomaly-detection framing sometimes wins.
-
-**"Train/val is fine but prod fails. Why?"**
-→ Train/serve skew: feature pipeline differences, label leakage in training, or time-based drift. Shadow-deploy to compare.
-
-## 🧮 Quick-fire theory
-
-| Q | A |
-|---|---|
-| Bias-variance tradeoff? | Simple models underfit (bias), complex overfit (variance) |
-| Why softmax? | Differentiable argmax → probabilities |
-| L1 vs L2? | L1 → sparse weights; L2 → small weights |
-| What is dropout? | Random deactivation → ensemble effect |
-| Why normalize inputs? | Gradient symmetry → faster convergence |
-
-## 🤖 LLM interview questions (2025)
-
-- How do you evaluate an LLM app? → Golden sets, LLM-judge, human evals
-- When fine-tune vs RAG? → RAG for facts, FT for style/format
-- What is RLHF? → Reward-model + PPO preference tuning
-- How to cut inference cost? → Quantize, distill, cache, smaller models
-
----
-Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Wiretap](https://github.com/aixisstudio/Wiretap), the open-source application firewall.
+- Do not reward exact memorized phrasing. Ask for examples, tradeoffs, and what the candidate would measure.
+- Use coding questions to evaluate clarity and edge-case thinking, not syntax recall.
+- Adapt system design questions to the scale of your product. A small-product answer should not sound like a hyperscale whiteboard exercise.
+- Probe uncertainty. A candidate who can say "I would verify this" is often safer than one who confidently overclaims.
 
 ## License
 
